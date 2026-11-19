@@ -200,7 +200,7 @@ def mostrar_tracking():
     # Si EXISTEIX, agafem la informació trobada
     sollicitud = response.data[0]
     st.success(
-        f"✅ Sol·licitud trobada: `{sollicitud.get('taking_code')}`"
+        f"Sol·licitud trobada: `{sollicitud.get('taking_code')}`"
     )
 
     # 5. Determinar la fase segons el valor numèric de la columna 'match'
@@ -217,23 +217,23 @@ def mostrar_tracking():
     # Missatges informatius segons l'estat
     missatges_estat = {
         0: (
-            "🔍 **Cercant coincidències...** La teva sol·licitud està"
+            "**Cercant coincidències...** La teva sol·licitud està"
             " registrada i activa al sistema."
         ),
         1: (
-            "🎉 **Match trobat!** Hem localitzat un objecte que coincideix"
+            "**Objecte localitzat!** Hem trobat un objecte que coincideix"
             " amb la teva descripció."
         ),
         2: (
-            "🚚 **En trànsit:** L'objecte s'està traslladant cap a l'oficina"
+            "**En trànsit:** L'objecte s'està traslladant cap a l'oficina"
             " d'atenció."
         ),
         3: (
-            "📍 **Llest per recollir!** L'objecte ja ha arribat al punt de"
+            "**Llest per recollir!** L'objecte ja ha arribat al punt de"
             " recollida."
         ),
         4: (
-            "✅ **Entregat:** L'objecte ja ha estat retornat al seu"
+            "**Entregat:** L'objecte ja ha estat retornat al seu"
             " propietari."
         ),
     }
