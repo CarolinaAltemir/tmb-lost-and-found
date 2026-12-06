@@ -229,8 +229,7 @@ def mostrar_tracking():
             " d'atenció."
         ),
         3: (
-            "**Llest per recollir!** L'objecte ja ha arribat al punt de"
-            " recollida."
+            "**Llest per recollir!** L'objecte ja ha arribat a l'estació de metro de La Sagrada Família.
         ),
         4: (
             "**Entregat:** L'objecte ja ha estat retornat al seu"
