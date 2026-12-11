@@ -618,11 +618,14 @@ def mostrar_formulari():
 
 
         # Afegim les línies de metro
-        linies_canoniques.extend(
-            metro_lines_selected
+       # linies_canoniques.extend(
+        #    metro_lines_selected
+        #)
+
+        # Afegim les línies de metro sense el prefix METRO_
+        linies_canoniques.extend([l.replace("METRO_", "") for l in metro_lines_selected]
         )
-
-
+        
         # Afegim les línies de bus
         linies_canoniques.extend(
             [
