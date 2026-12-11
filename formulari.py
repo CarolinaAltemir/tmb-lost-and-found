@@ -48,7 +48,7 @@ data = carregar_cataleg()
 lineas = data.get("transporte", {}).get("lineas", [])
 
 METRO_LINES = [
-    l["id"]
+    l["nombre"]
     for l in lineas
     if l.get("medio") == "metro"
     and l.get("activa", True)
