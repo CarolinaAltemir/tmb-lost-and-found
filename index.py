@@ -8,6 +8,7 @@ from ajuda import mostrar_ajuda
 # Configuració de la pàgina
 st.set_page_config(
     page_title="TMB - Objectes perduts",
+    page_icon="07_isotipo_mochila.png",
     layout="wide"
 )
 
