@@ -1,3 +1,5 @@
+import phonenumbers
+from phonenumbers import geocoder
 import json
 from pathlib import Path
 import secrets
@@ -101,13 +103,31 @@ def email_valid(email):
     return re.match(patro, email) is not None
 
 
-def telefon_valid(telefon):
-    """
-    El client només ha d'escriure els 9 dígits
-    del telèfon espanyol. El +34 ja s'indica
-    visualment al formulari.
-    """
-    return telefon.isdigit() and len(telefon) == 9
+def telefon_valid(telefon, pais):
+    try:
+        if not re.fullmatch(r"[0-9\s().-]+", telefon):
+            return False
+
+        numero = phonenumbers.parse(telefon, pais)
+
+        return (
+            phonenumbers.is_valid_number(numero)
+            and phonenumbers.is_valid_number_for_region(
+                numero, pais
+            )
+        )
+
+    except phonenumbers.NumberParseException:
+        return False
+
+
+def formatar_telefon(telefon, pais):
+    numero = phonenumbers.parse(telefon, pais)
+
+    return phonenumbers.format_number(
+        numero,
+        phonenumbers.PhoneNumberFormat.E164
+    )
 
 # -------------------------------------------------------------
 # MAIL
@@ -398,14 +418,65 @@ def mostrar_formulari():
     )
 
 
+   
     # ---------------------------------------------------------
     # TELÈFON
     # ---------------------------------------------------------
-    contact_phone = st.text_input(
-        "Telèfon (+34) *",
-        max_chars=9,
-        placeholder="Ex: 612345678"
+
+    paisos = {}
+
+    for codi in phonenumbers.SUPPORTED_REGIONS:
+
+        prefix = phonenumbers.country_code_for_region(codi)
+        exemple = phonenumbers.example_number(codi)
+
+        nom = (
+            geocoder.country_name_for_number(exemple, "ca")
+            if exemple else codi
+        ) or codi
+
+        paisos[codi] = f"{nom} (+{prefix})"
+
+    # Espanya com a opció predeterminada
+    opcions_paisos = ["ES"] + sorted(
+        [c for c in paisos if c != "ES"],
+        key=lambda c: paisos[c]
     )
+
+    col_prefix, col_telefon = st.columns([1, 2])
+
+    with col_prefix:
+
+        pais_seleccionat = st.selectbox(
+            "Prefix internacional *",
+            opcions_paisos,
+            format_func=lambda c: paisos[c],
+            index=0
+        )
+
+    with col_telefon:
+
+        contact_phone = st.text_input(
+            "Número de telèfon *",
+            placeholder="Introdueix el número de telèfon"
+        )
+
+    st.caption(
+        "Introdueix el número de telèfon sense "
+        "repetir el prefix internacional."
+    )
+
+    if contact_phone.strip():
+
+        if not telefon_valid(
+            contact_phone, pais_seleccionat
+        ):
+
+            st.error(
+                "El número de telèfon introduït no és correcte. "
+                "Comprova que no falti ni sobri cap dígit "
+                "i que el prefix internacional sigui correcte."
+            )
 
 
     # ---------------------------------------------------------
@@ -553,29 +624,32 @@ def mostrar_formulari():
             )
 
 
+        
         # =====================================================
         # VALIDACIÓ: TELÈFON
         # =====================================================
         phone = contact_phone.strip()
 
-
         if not phone:
 
             errors.append(
-                "Cal indicar un telèfon."
+                "Cal indicar un número de telèfon."
             )
 
-        elif not phone.isdigit():
+        elif not telefon_valid(phone, pais_seleccionat):
 
             errors.append(
-                "El telèfon només pot contenir números."
+                "El número de telèfon no és correcte. "
+                "Revisa els dígits i el prefix internacional "
+                "a l'apartat de dades de contacte."
             )
 
-        elif len(phone) != 9:
+        else:
 
-            errors.append(
-                "El telèfon ha de tenir exactament 9 dígits."
+            phone = formatar_telefon(
+                phone, pais_seleccionat
             )
+
 
 
         # =====================================================
