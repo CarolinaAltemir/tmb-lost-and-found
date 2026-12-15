@@ -7,8 +7,7 @@ from ajuda import mostrar_ajuda
 
 # Configuració de la pàgina
 st.set_page_config(
-    page_title="TMB - Objectes Perduts",
-    page_icon="🚇",
+    page_title="TMB - Objectes perduts",
     layout="wide"
 )
 
@@ -17,41 +16,48 @@ st.markdown("""
 <style>
     .capcalera {
         background-color: #D71920;
-        color: white;
         padding: 35px 20px;
-        border-radius: 12px;
+        border-radius: 6px;
         text-align: center;
-        margin-bottom: 30px;
+        margin-bottom: 35px;
     }
 
     .capcalera h1 {
         color: white;
-        margin: 0;
         font-size: 36px;
+        font-weight: 600;
+        margin: 0;
     }
 
     .capcalera p {
-        font-size: 18px;
+        color: white;
+        font-size: 17px;
         margin-top: 10px;
+        margin-bottom: 0;
     }
 
-    .icona {
-        font-size: 55px;
+    .subtitol {
         text-align: center;
+        font-size: 26px;
+        font-weight: 600;
+        margin-bottom: 30px;
     }
 
     .targeta {
-        text-align: center;
-        min-height: 210px;
-        padding: 15px;
+        border-top: 4px solid #D71920;
+        padding: 25px 15px 15px 15px;
+        min-height: 180px;
     }
 
     .targeta h2 {
         font-size: 25px;
+        font-weight: 600;
+        margin-bottom: 15px;
     }
 
     .targeta p {
         font-size: 17px;
+        line-height: 1.6;
         opacity: 0.8;
     }
 
@@ -59,15 +65,22 @@ st.markdown("""
         background-color: #D71920;
         color: white;
         border: none;
-        border-radius: 8px;
-        min-height: 50px;
-        font-size: 17px;
-        font-weight: bold;
+        border-radius: 5px;
+        min-height: 48px;
+        font-size: 16px;
+        font-weight: 600;
     }
 
     div.stButton > button[kind="primary"]:hover {
         background-color: #B51218;
         color: white;
+    }
+
+    .text-ajuda {
+        text-align: center;
+        font-size: 15px;
+        opacity: 0.8;
+        margin-top: 15px;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -90,16 +103,14 @@ if st.session_state["pagina"] == "inici":
     st.markdown("""
         <div class="capcalera">
             <h1>TMB - Objectes perduts</h1>
-            <p>Servei de gestió i recuperació d'objectes perduts</p>
+            <p>Servei de gestió i recuperació
+            d'objectes perduts</p>
+        </div>
+
+        <div class="subtitol">
+            Com et podem ajudar?
         </div>
     """, unsafe_allow_html=True)
-
-    st.markdown(
-        "<h2 style='text-align:center;'>Com et podem ajudar?</h2>",
-        unsafe_allow_html=True
-    )
-
-    st.write("")
 
     col1, col2 = st.columns(2, gap="large")
 
@@ -109,10 +120,10 @@ if st.session_state["pagina"] == "inici":
 
             st.markdown("""
                 <div class="targeta">
-                    <div class="icona">🔍</div>
                     <h2>Has perdut un objecte?</h2>
                     <p>Registra el teu objecte perdut
-                    i inicia el procés de cerca.</p>
+                    per iniciar el procés de cerca
+                    i recuperació.</p>
                 </div>
             """, unsafe_allow_html=True)
 
@@ -129,10 +140,10 @@ if st.session_state["pagina"] == "inici":
 
             st.markdown("""
                 <div class="targeta">
-                    <div class="icona">📋</div>
                     <h2>Seguiment del teu objecte</h2>
-                    <p>Consulta l'estat de la teva sol·licitud
-                    i les últimes novetats.</p>
+                    <p>Consulta l'estat de la teva
+                    sol·licitud i comprova si s'ha
+                    localitzat el teu objecte.</p>
                 </div>
             """, unsafe_allow_html=True)
 
@@ -147,8 +158,8 @@ if st.session_state["pagina"] == "inici":
     st.divider()
 
     st.markdown("""
-        <p style="text-align:center;">
-            Necessites més informació?
+        <p class="text-ajuda">
+            Necessites més informació sobre el servei?
         </p>
     """, unsafe_allow_html=True)
 
@@ -156,7 +167,7 @@ if st.session_state["pagina"] == "inici":
 
     with col_ajuda:
         if st.button(
-            "ℹ️ Ajuda i preguntes freqüents",
+            "Ajuda i preguntes freqüents",
             use_container_width=True
         ):
             navegar("ajuda")
@@ -165,7 +176,7 @@ if st.session_state["pagina"] == "inici":
 # PÀGINA DEL FORMULARI
 elif st.session_state["pagina"] == "formulari":
 
-    if st.button("⬅️ Tornar a l'inici"):
+    if st.button("Tornar a l'inici"):
         navegar("inici")
 
     mostrar_formulari()
@@ -174,7 +185,7 @@ elif st.session_state["pagina"] == "formulari":
 # PÀGINA DE SEGUIMENT
 elif st.session_state["pagina"] == "trackingsup":
 
-    if st.button("⬅️ Tornar a l'inici"):
+    if st.button("Tornar a l'inici"):
         navegar("inici")
 
     mostrar_tracking()
@@ -183,8 +194,7 @@ elif st.session_state["pagina"] == "trackingsup":
 # PÀGINA D'AJUDA
 elif st.session_state["pagina"] == "ajuda":
 
-    if st.button("⬅️ Tornar a l'inici"):
+    if st.button("Tornar a l'inici"):
         navegar("inici")
 
     mostrar_ajuda()
-
