@@ -217,23 +217,23 @@ def mostrar_tracking():
     # Missatges informatius segons l'estat
     missatges_estat = {
         0: (
-            "**Cercant coincidències...** La teva sol·licitud està"
-            " registrada i activa al sistema."
+            "**Cercant coincidències...** La teva sol·licitud està registrada i activa al sistema. "
+            "Rebràs un correu electrònic automàticament quan trobem una coincidència amb el teu objecte."
         ),
         1: (
-            "**Objecte localitzat!** Hem trobat un objecte que coincideix"
-            " amb la teva descripció."
+            "**Objecte localitzat!** Hem trobat un objecte que coincideix amb la teva descripció. "
+            "Aviat iniciarem el trasllat i rebràs un nou correu electrònic quan l'objecte s'enviï cap a l'estació de La Sagrada Família."
         ),
         2: (
-            "**En trànsit:** L'objecte s'està traslladant cap a l'oficina"
-            " d'atenció."
+            "**En trànsit:** El teu objecte s'està traslladant cap a l'oficina d'atenció al client de La Sagrada Família. "
+            "T'avisarem per correu electrònic tan bon punt arribi a l'estació perquè el puguis venir a recollir."
         ),
         3: (
-            "**Llest per recollir!** L'objecte ja ha arribat a l'estació de metro de La Sagrada Família."
+            "**Llest per recollir!** L'objecte ja ha arribat a l'estació de metro de **La Sagrada Família**. "
+            "Ja pots passar a recollir-lo pel punt d'atenció al client (recorda portar el teu DNI/NIE i aquest codi de seguiment)."
         ),
         4: (
-            "**Entregat:** L'objecte ja ha estat retornat al seu"
-            " propietari."
+            "**Entregat:** L'objecte ja ha estat retornat correctament al seu propietari i la sol·licitud s'ha tancat."
         ),
     }
 
