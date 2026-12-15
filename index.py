@@ -167,7 +167,7 @@ if st.session_state["pagina"] == "inici":
 
     with col_ajuda:
         if st.button(
-            "Ajuda i preguntes freqüents",
+            "Informació sobre el servei",
             use_container_width=True
         ):
             navegar("ajuda")
