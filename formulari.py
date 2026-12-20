@@ -855,7 +855,7 @@ def mostrar_formulari():
             )
             # Intentem enviar el correu de confirmació
             with st.spinner("Enviant correu de confirmació..."):
-                correu_enviat = enviar_email_confirmacio(email_1, tracking_code)
+                correu_enviat = enviar_email_confirmacio(email_1, tracking_code, registre)
 
             if correu_enviat:
                 st.success(f"S'ha enviat un correu de confirmació a **{email_1}** amb el número de seguiment. "
