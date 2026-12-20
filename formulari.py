@@ -133,26 +133,33 @@ def formatar_telefon(telefon, pais):
 # MAIL
 # -------------------------------------------------------------
 
-def enviar_email_confirmacio(destinatari_email, tracking_code):
+def enviar_email_confirmacio(destinatari_email, tracking_code, dades):
     """
-    Envia un correu electrònic a l'usuari amb el número de seguiment.
-    Mostra l'error detallat en cas de fallada.
+    Envia un correu electrònic a l'usuari amb el número de seguiment
+    i un resum de les dades registrades.
     """
-    # 1. Comprovació de Secrets
     sender_email = st.secrets.get("SMTP_EMAIL", "")
     sender_password = st.secrets.get("SMTP_PASSWORD", "")
 
     if not sender_email:
-        st.error("❌ Error als Secrets: No s'ha trobat 'SMTP_EMAIL'. Revisa el fitxer secrets.toml.")
+        st.error("Error als Secrets: No s'ha trobat 'SMTP_EMAIL'. Revisa el fitxer secrets.toml.")
         return False
     if not sender_password:
-        st.error("❌ Error als Secrets: No s'ha trobat 'SMTP_PASSWORD'. Revisa el fitxer secrets.toml.")
+        st.error("Error als Secrets: No s'ha trobat 'SMTP_PASSWORD'. Revisa el fitxer secrets.toml.")
         return False
 
     try:
         smtp_server = "smtp.gmail.com"
         smtp_port = 587
         app_url = "https://tmb-lost-and-found-b2tajzh2jib3hzdg8t8hsc.streamlit.app"
+
+        # Preparem els textos de llistes i camps opcionals
+        linies_txt = ", ".join(dades.get("lines", [])) or "No indicat"
+        colors_txt = ", ".join(dades.get("colors", [])) or "No indicat"
+        tags_txt = ", ".join(dades.get("tags", [])) or "Cap"
+        marca_txt = dades.get("brand") or "No indicada"
+        descripcio_txt = dades.get("description") or "No indicada"
+        telefon_txt = dades.get("contact_phone") or "No indicat"
 
         msg = MIMEMultipart("alternative")
         msg["Subject"] = f"TMB - Confirmació de sol·licitud ({tracking_code})"
@@ -166,12 +173,60 @@ def enviar_email_confirmacio(destinatari_email, tracking_code):
               <h2 style="color: #d32f2f;">TMB - Registre d'Objecte Perdut</h2>
               <p>Hola,</p>
               <p>Hem rebut correctament la teva sol·licitud per a la localització d'un objecte perdut a la xarxa de TMB.</p>
+              
               <div style="background-color: #f9f9f9; padding: 15px; border-left: 4px solid #d32f2f; margin: 20px 0;">
                 <p style="margin: 0; font-size: 14px; color: #666666;">El teu número de seguiment és:</p>
                 <h3 style="margin: 5px 0 0 0; color: #111111; font-size: 24px;">{tracking_code}</h3>
               </div>
-              <p>Pots comprovar l'estat de la teva sol·licitud a la nostra plataforma:</p>
-              <p style="text-align: center; margin: 30px 0;">
+
+              <p><strong>Què passarà ara?</strong> Estem revisant la nostra base de dades i rebràs un correu electrònic automàticament tan bon punt trobem una coincidència amb el teu objecte.</p>
+
+              <h3 style="color: #111111; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px; margin-top: 25px;">Resum de la teva sol·licitud</h3>
+              <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+                <tr>
+                  <td style="padding: 6px 0; color: #666666; width: 35%;"><strong>Dia de la pèrdua:</strong></td>
+                  <td style="padding: 6px 0;">{dades.get("loss_date", "")}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Transport:</strong></td>
+                  <td style="padding: 6px 0;">{dades.get("transport", "")}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Línia / Línies:</strong></td>
+                  <td style="padding: 6px 0;">{linies_txt}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Categoria:</strong></td>
+                  <td style="padding: 6px 0;">{dades.get("category", "")}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Subcategoria:</strong></td>
+                  <td style="padding: 6px 0;">{dades.get("subcategory", "")}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Colors:</strong></td>
+                  <td style="padding: 6px 0;">{colors_txt}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Marca:</strong></td>
+                  <td style="padding: 6px 0;">{marca_txt}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Etiquetes:</strong></td>
+                  <td style="padding: 6px 0;">{tags_txt}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666; vertical-align: top;"><strong>Descripció:</strong></td>
+                  <td style="padding: 6px 0;">{descripcio_txt}</td>
+                </tr>
+                <tr>
+                  <td style="padding: 6px 0; color: #666666;"><strong>Telèfon de contacte:</strong></td>
+                  <td style="padding: 6px 0;">{telefon_txt}</td>
+                </tr>
+              </table>
+
+              <p style="margin-top: 25px;">Pots comprovar l'estat de la teva sol·licitud a la nostra plataforma:</p>
+              <p style="text-align: center; margin: 25px 0;">
                 <a href="{app_url}" style="background-color: #d32f2f; color: white; padding: 12px 24px; text-decoration: none; border-radius: 4px; font-weight: bold; display: inline-block;">
                   TMB - Objectes Perduts
                 </a>
@@ -191,8 +246,7 @@ def enviar_email_confirmacio(destinatari_email, tracking_code):
         return True
 
     except Exception as e:
-        # Mostrem l'error exacte en vermell a la pantalla
-        st.error(f"❌ Error de connexió/enviament SMTP: {e}")
+        st.error(f"Error de connexió/enviament SMTP: {e}")
         return False
 
 # -------------------------------------------------------------
@@ -805,7 +859,7 @@ def mostrar_formulari():
 
             if correu_enviat:
                 st.success(f"S'ha enviat un correu de confirmació a **{email_1}** amb el número de seguiment. "
-                f"*(Si no el trobes a la safata d'entrada, revisa la carpeta de correu brossa o Spam)*.")
+                f"*(Si no el trobes a la safata d'entrada, revisa la carpeta de correu brossa o Spam)*. Rebràs un correu electrònic automàticament quan trobem una coincidència amb el teu objecte.")
 
         except Exception as e:
 
