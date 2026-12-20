@@ -179,7 +179,7 @@ def enviar_email_confirmacio(destinatari_email, tracking_code, dades):
                 <h3 style="margin: 5px 0 0 0; color: #111111; font-size: 24px;">{tracking_code}</h3>
               </div>
 
-              <p><strong>Què passarà ara?</strong> Estem revisant la nostra base de dades i rebràs un correu electrònic automàticament tan bon punt trobem una coincidència amb el teu objecte.</p>
+              <p><strong>Què passarà ara?</strong> Estem revisant la nostra base de dades i rebràs un correu electrònic automàticament quan trobem una coincidència amb el teu objecte.</p>
 
               <h3 style="color: #111111; border-bottom: 1px solid #e0e0e0; padding-bottom: 5px; margin-top: 25px;">Resum de la teva sol·licitud</h3>
               <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
