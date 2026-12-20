@@ -226,7 +226,7 @@ def mostrar_tracking():
         ),
         2: (
             "**En trànsit:** El teu objecte s'està traslladant cap a l'oficina d'atenció al client de La Sagrada Família. "
-            "T'avisarem per correu electrònic tan bon punt arribi a l'estació perquè el puguis venir a recollir."
+            "T'avisarem per correu electrònic quan arribi a l'estació perquè el puguis venir a recollir."
         ),
         3: (
             "**Llest per recollir!** L'objecte ja ha arribat a l'estació de metro de **La Sagrada Família**. "
